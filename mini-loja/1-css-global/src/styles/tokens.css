@@ -1,0 +1,23 @@
+:root{
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #6b7280;
+  --primary: #2563eb;
+  --success: #16a34a;
+  --danger: #ef4444;
+  --radius-md: 10px;
+  --gap: 16px;
+  --shadow-sm: 0 2px 6px rgba(2,6,23,0.08);
+  --shadow-md: 0 6px 18px rgba(2,6,23,0.12);
+  --transition: 200ms ease;
+}
+
+/* dark theme override */
+[data-theme="dark"]{
+  --bg: #0b1220;
+  --surface: #0f1724;
+  --text: #e6eef8;
+  --muted: #9aa6bb;
+  --shadow-sm: 0 6px 18px rgba(0,0,0,0.6);
+}

@@ -1,0 +1,90 @@
+@import "./tokens.css";
+
+*{box-sizing:border-box}
+html,body,#root{height:100%}
+body{
+  margin:0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background:var(--bg);
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  transition: background var(--transition), color var(--transition);
+  padding-top:64px; /* space for fixed navbar */
+}
+
+/* Navbar */
+button:focus{outline:none; box-shadow:0 0 0 4px rgba(37,99,235,0.18); border-radius:8px;}
+
+/* Grid breakpoints
+*/
+.products-grid{
+  display:grid;
+  gap:var(--gap);
+  grid-template-columns: 1fr;
+  padding: var(--gap);
+}
+
+/* 768px */
+@media (min-width:481px) and (max-width:768px){
+  .products-grid{ grid-template-columns: repeat(2,1fr); }
+}
+/* 1024px */
+@media (min-width:769px) and (max-width:1024px){
+  .products-grid{ grid-template-columns: repeat(3,1fr); }
+}
+/* >=1025px */
+@media (min-width:1025px){
+  .products-grid{ grid-template-columns: repeat(4,1fr); }
+}
+
+.container{ max-width:1200px; margin:0 auto; }
+
+/* Card reset */
+.card{
+  background:var(--surface);
+  border-radius:var(--radius-md);
+  box-shadow:var(--shadow-sm);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  border:1px solid transparent;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  min-height: 280px; /* skeleton / layout stability */
+}
+.card:focus{ outline:none; box-shadow:var(--shadow-md); transform:translateY(-4px); }
+
+/* imagem 1:1 */
+.card-img{
+  width:100%;
+  aspect-ratio:1 / 1;
+  object-fit:cover;
+  border-radius: calc(var(--radius-md) - 4px);
+  background: linear-gradient(90deg,#e5e7eb,#f3f4f6);
+}
+
+/* titulo 2 */
+.card-title{
+  font-size:1rem;
+  font-weight:600;
+  line-height:1.2;
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  margin:0;
+}
+
+/* preço / rating / tag */
+.row { display:flex; align-items:center; gap:8px; justify-content:space-between; }
+.price{ font-weight:700; color:var(--primary); }
+.tag{ font-size:12px; padding:4px 8px; border-radius:999px; background:rgba(37,99,235,0.08); color:var(--primary); }
+
+/* Focus */
+.card:focus-visible{ box-shadow:0 0 0 4px rgba(37,99,235,0.18); }
+
+/* Botão basico */
+.btn{ padding:8px 12px; border-radius:8px; cursor:pointer; transition:opacity var(--transition), transform var(--transition); }
+.btn:disabled{ opacity:0.5; cursor:not-allowed; }

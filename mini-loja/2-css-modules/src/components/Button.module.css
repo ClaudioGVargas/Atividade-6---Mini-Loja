@@ -1,0 +1,50 @@
+.button {
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background var(--transition-fast), color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.button:focus {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Variantes */
+.solid {
+  background: var(--color-primary);
+  color: white;
+  border: none;
+}
+
+.solid:hover:not(:disabled) {
+  background: #1d4ed8;
+}
+
+.outline {
+  background: transparent;
+  color: var(--color-primary);
+  border: 1px solid var(--color-primary);
+}
+
+.outline:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: white;
+}
+
+.ghost {
+  background: transparent;
+  border: none;
+  color: var(--color-primary);
+}
+
+.ghost:hover:not(:disabled) {
+  background: rgba(37, 99, 235, 0.1);
+}
